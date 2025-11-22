@@ -1,0 +1,230 @@
+/* Styles personnalisés pour Éponge Expert Intranet */
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Dark Mode */
+body.dark {
+    background-color: #1a202c;
+    color: #e2e8f0;
+}
+
+body.dark nav {
+    background-color: #2d3748;
+}
+
+body.dark aside {
+    background-color: #2d3748;
+    color: #e2e8f0;
+}
+
+body.dark aside a {
+    color: #e2e8f0;
+}
+
+body.dark aside a:hover {
+    background-color: #4a5568;
+}
+
+body.dark .bg-white {
+    background-color: #2d3748;
+    color: #e2e8f0;
+}
+
+body.dark .bg-gray-100 {
+    background-color: #1a202c;
+}
+
+body.dark .text-gray-600 {
+    color: #a0aec0;
+}
+
+body.dark .border {
+    border-color: #4a5568;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Buttons */
+button {
+    transition: all 0.2s ease-in-out;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Cards */
+.card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Loading spinner */
+.spinner {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #3b82f6;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+body.dark ::-webkit-scrollbar-track {
+    background: #2d3748;
+}
+
+body.dark ::-webkit-scrollbar-thumb {
+    background: #4a5568;
+}
+
+/* Forms */
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Status badges */
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.status-ouvert {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.status-en-cours {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.status-resolu {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+/* Priority badges */
+.priority-haute {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.priority-normale {
+    color: #2563eb;
+    font-weight: 500;
+}
+
+.priority-basse {
+    color: #6b7280;
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    aside {
+        display: none;
+    }
+    
+    main {
+        width: 100%;
+    }
+}
+
+/* Tooltips */
+.tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip .tooltiptext {
+    visibility: hidden;
+    width: 120px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -60px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Print styles */
+@media print {
+    aside,
+    nav,
+    button {
+        display: none;
+    }
+    
+    main {
+        width: 100%;
+        padding: 0;
+    }
+}

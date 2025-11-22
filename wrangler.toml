@@ -1,0 +1,22 @@
+name = "eponge-expert-intranet"
+compatibility_date = "2024-01-01"
+pages_build_output_dir = "public"
+
+[env.production]
+d1_databases = [
+  { binding = "DB", database_name = "eponge_expert_db", database_id = "c62e07f4-bfac-41fd-ad4b-5715cbf7298a" }
+]
+
+kv_namespaces = [
+  { binding = "SESSIONS", id = "38974de7a80943878de954c3bacce2c6" },
+  { binding = "TOKENS", id = "72c8d9e408c541d5bff6a5624ec81586" }
+]
+
+r2_buckets = [
+  { binding = "R2_BUCKET", bucket_name = "eponge-expert-documents" }
+]
+
+[env.production.vars]
+JWT_SECRET = "f9d8e3a7c6b142d5a9f3e8b1c2d4f7a6"
+BCRYPT_SALT = "10"
+APP_URL = "https://intranet.eponge-expert.fr"
